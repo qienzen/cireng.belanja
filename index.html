@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b63"><meta name="description" content="Aplikasi Belanja Cireng Digoda">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Cireng Digoda - Aplikasi Belanja</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f3f6f9;font-family:Arial,sans-serif}
+body{overflow:hidden}.app{height:100%;height:100dvh;display:flex;flex-direction:column}
+header{min-height:48px;padding:10px 14px;background:#123b63;color:white;display:flex;align-items:center;gap:10px}
+header strong{font-size:15px}header span{margin-left:auto;font-size:11px;opacity:.85}
+iframe{border:0;width:100%;flex:1;min-height:0;background:white}
+.notice{padding:8px 12px;background:#fff7df;color:#674b00;font-size:12px;text-align:center}
+</style></head><body><div class="app">
+<header><strong>Cireng Digoda · Aplikasi Belanja</strong><span>Purchase Management</span></header>
+<iframe src="https://script.google.com/macros/s/AKfycbxSz2ncGaPVVLsXCD0zCYFCGGXw22qATDIHPoXammjCZVfkrHjHbcWv6sEaGZx5UYY1yw/exec" title="Aplikasi Belanja Cireng Digoda" allow="clipboard-read; clipboard-write"
+referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe>
+<div class="notice" id="offline-note" hidden>Koneksi internet diperlukan untuk membuka data dan transaksi.</div>
+</div>
+<script>
+if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+window.addEventListener("offline",()=>document.getElementById("offline-note").hidden=false);
+window.addEventListener("online",()=>document.getElementById("offline-note").hidden=true);
+</script></body></html>
